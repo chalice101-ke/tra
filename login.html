@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chalice FX | Sign in</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar login-topbar">
+      <div class="brand-center">
+        <span class="brand-mark"></span>
+        <h1 class="brand-title">Chalice FX</h1>
+      </div>
+    </header>
+
+    <main class="auth-shell">
+      <div class="brand-hero">
+        <p class="eyebrow">Premium forex access</p>
+        <p class="brand-subtitle">Trade with clarity, speed, and confidence.</p>
+        <img class="brand-hero-img" src="assets/trading-flow.svg" alt="Candlestick market chart" />
+      </div>
+      <section class="auth-intro">
+        <p class="eyebrow">Welcome back</p>
+        <h1>Secure access to your forex trading account.</h1>
+        <p>Open a new account in minutes, sign in instantly, and begin funding your portfolio with confidence.</p>
+        <div class="info-box">
+          <strong>Fast onboarding</strong>
+          <span>Simple account setup for new traders and experienced investors alike.</span>
+        </div>
+      </section>
+
+      <section class="auth-grid-card">
+        <form id="signupForm" class="auth-form">
+          <h2>Create account</h2>
+          <label>Full name
+            <input type="text" name="name" placeholder="Ava Carter" required />
+          </label>
+          <label>Email
+            <input type="email" name="email" placeholder="you@example.com" required />
+          </label>
+          <label>Password
+            <input type="password" name="password" placeholder="Minimum 8 characters" required />
+          </label>
+          <label>Starting deposit
+            <input type="number" name="deposit" min="100" step="100" placeholder="1000" required />
+          </label>
+          <button class="btn btn-primary" type="submit">Create account</button>
+        </form>
+
+        <form id="loginForm" class="auth-form">
+          <h2>Sign in</h2>
+          <label>Email
+            <input type="email" name="loginEmail" placeholder="you@example.com" required />
+          </label>
+          <label>Password
+            <input type="password" name="loginPassword" placeholder="Your password" required />
+          </label>
+          <button class="btn btn-secondary" type="submit">Sign in</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

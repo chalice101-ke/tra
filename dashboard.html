@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chalice FX | Trader Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="side-nav">
+        <a class="brand" href="index.html">
+          <span class="brand-mark"></span>
+          <span>Chalice FX</span>
+        </a>
+
+        <nav class="side-links">
+          <a href="#home">Home</a>
+          <a href="#account">Account</a>
+          <a href="#trades">Trades</a>
+          <a href="#dashboard">Dashboard</a>
+          <a class="nav-cta" href="#metatrader">MetaTrader 5</a>
+        </nav>
+
+        <div class="side-summary">
+          <div>
+            <strong>Home</strong>
+            <p>Overview of your account, recent activity, and key updates.</p>
+          </div>
+          <div>
+            <strong>Account</strong>
+            <p>Manage personal details, balance, settings and verification status.</p>
+          </div>
+          <div>
+            <strong>Trades</strong>
+            <p>Browse and manage active trades, pending orders, and history.</p>
+          </div>
+          <div>
+            <strong>Dashboard</strong>
+            <p>View performance metrics, P/L, account statistics, and market insights.</p>
+          </div>
+          <div>
+            <strong>MetaTrader 5</strong>
+            <p>Launch MT5 to analyze markets, execute trades and manage positions.</p>
+          </div>
+        </div>
+      </aside>
+
+      <div class="main-panel">
+        <header class="topbar inner-topbar">
+          <div>
+            <p class="eyebrow">Trader portal</p>
+            <h2 id="welcomeName">Welcome back</h2>
+          </div>
+          <div class="status-actions">
+            <span class="status-pill">Live account</span>
+            <button id="logoutBtn" class="btn btn-secondary">Sign out</button>
+          </div>
+        </header>
+
+        <main class="dashboard-main">
+          <section id="home" class="card hero-panel">
+            <div class="hero-copy">
+              <p class="eyebrow">Home overview</p>
+              <h3>Welcome to Chalice FX.</h3>
+              <p>Your central hub for account overview, recent activity, and important trading updates.</p>
+              <div class="section-actions">
+                <button class="btn btn-secondary">Recent activity</button>
+                <button class="btn btn-primary">Update</button>
+              </div>
+            </div>
+            <img src="assets/trading-flow.svg" alt="Moving curve and money flow visual" />
+          </section>
+
+          <section id="account" class="balance-grid">
+            <article class="metric-card accent">
+              <p>Equity</p>
+              <h3>$18,420.00</h3>
+              <p class="card-note">Available balance and account health at a glance.</p>
+            </article>
+            <article class="metric-card">
+              <p>Open P/L</p>
+              <h3>+$4,280.00</h3>
+              <p class="card-note">Track current profit and loss values in real time.</p>
+            </article>
+            <article class="metric-card">
+              <p>Risk score</p>
+              <h3>Low</h3>
+              <p class="card-note">Manage your risk settings and trading exposure.</p>
+            </article>
+          </section>
+          <section class="card section-panel">
+            <div class="panel-header">
+              <h3>Account</h3>
+              <span>Personal controls</span>
+            </div>
+            <div class="account-balance">
+              <p>Current balance</p>
+              <h3 id="balanceValue">$0.00</h3>
+            </div>
+            <form id="depositForm" class="panel-form">
+              <label>Deposit amount
+                <input type="number" id="depositAmount" placeholder="1000" min="100" step="50" required />
+              </label>
+              <button class="btn btn-primary" type="submit">Deposit funds</button>
+            </form>
+            <div class="section-actions grid-actions">
+              <button class="btn btn-secondary">Personal settings</button>
+              <button class="btn btn-secondary">Verification</button>
+              <button class="btn btn-secondary">Balance management</button>
+            </div>
+          </section>
+
+          <section id="trades" class="dashboard-body">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Trades</h3>
+                <span>Manage activity</span>
+              </div>
+              <p class="panel-subtitle">View active trades, review orders, and explore past trade history.</p>
+              <div class="section-actions grid-actions">
+                <button class="btn btn-secondary">View active trades</button>
+                <button class="btn btn-secondary">Orders</button>
+                <button class="btn btn-secondary">Trade history</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Watchlist</h3>
+                <span>Updated now</span>
+              </div>
+              <ul class="watchlist">
+                <li><span>EUR/USD</span><strong>+0.18%</strong></li>
+                <li><span>GBP/JPY</span><strong>+0.42%</strong></li>
+                <li><span>XAU/USD</span><strong>-0.11%</strong></li>
+              </ul>
+            </div>
+              <div class="panel trade-widget">
+                <div class="panel-header">
+                  <h3>Quick Trade</h3>
+                  <span>Market order</span>
+                </div>
+                <div class="trade-chart">
+                  <div class="chart-placeholder">EUR/USD • 1m</div>
+                </div>
+                <div class="trade-controls">
+                  <div class="amount-row">
+                    <button type="button" id="amtDec" class="btn btn-secondary amount-btn">−</button>
+                    <input id="tradeAmount" type="number" value="1000" min="1" step="50" />
+                    <button type="button" id="amtInc" class="btn btn-secondary amount-btn">+</button>
+                  </div>
+                  <div class="trade-actions">
+                    <button id="sellBtn" class="btn sell">Sell</button>
+                    <button id="buyBtn" class="btn buy">Buy</button>
+                  </div>
+                </div>
+              </div>
+          </section>
+
+          <section id="dashboard" class="card trade-panel">
+            <div class="panel-header">
+              <h3>Dashboard</h3>
+              <span>Performance</span>
+            </div>
+            <p class="panel-subtitle">Get a complete summary of trading performance, profits and losses, account statistics, and market insights.</p>
+            <div class="trade-list">
+              <div>
+                <strong>USD/JPY</strong>
+                <p>Momentum remains strong after the breakout.</p>
+              </div>
+              <div>
+                <strong>BTC/USD</strong>
+                <p>Liquidity remains healthy across the session.</p>
+              </div>
+            </div>
+            <div class="section-actions grid-actions">
+              <button id="darkModeBtn" class="btn btn-secondary">Dark mode</button>
+              <button id="lightModeBtn" class="btn btn-secondary">Light mode</button>
+              <button class="btn btn-secondary">Username/password</button>
+            </div>
+          </section>
+          <section id="metatrader" class="card trade-panel">
+            <div class="panel-header">
+              <h3>MetaTrader 5</h3>
+              <span>Market access</span>
+            </div>
+            <p class="panel-subtitle">Request MetaTrader 5 access and view current market conditions before launching your trades.</p>
+            <div class="section-actions grid-actions">
+              <button class="btn btn-secondary">Request MT5 access</button>
+              <a class="btn btn-primary" href="https://www.metatrader5.com" target="_blank" rel="noreferrer">Open current market</a>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
